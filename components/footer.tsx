@@ -15,7 +15,7 @@ export default function Footer() {
     {
       icon: "/tiktok.png",
       label: "TikTok",
-      url: "https://www.tiktok.com/@healthmind01",
+      url: "https://www.tiktok.com/@healthmind.app",
     },
     {
       icon: "/linkedin.png",
