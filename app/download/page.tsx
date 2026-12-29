@@ -15,13 +15,13 @@ const benefits = [
   },
   {
     icon: ShieldCheck,
-    title: "Privacy-conscious reporting",
-    desc: "Public impact reporting uses only approved aggregates, never personal wellness content.",
+    title: "Your privacy comes first",
+    desc: "Our public numbers are totals only. We never share anyone’s personal wellness content.",
   },
   {
     icon: BarChart3,
-    title: "Transparent impact",
-    desc: "Verified metrics include a reporting period, source, and measurement method.",
+    title: "Honest numbers",
+    desc: "Every figure we share says what period it covers and how we counted it.",
   },
 ];
 

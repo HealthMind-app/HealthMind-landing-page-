@@ -12,8 +12,9 @@ export default function AccountDeletionPage() {
   const inAppSteps = [
     "Open the HealthMind app and sign in.",
     "Tap the “You” tab, then scroll to the bottom of your account screen.",
-    "Tap the delete account button and confirm.",
-    "If you haven’t signed in recently, the app will ask you to sign in again first.",
+    "Tap the delete account button, choose a reason if you like, and continue.",
+    "Enter your password to confirm it’s you, then tap Permanently Delete.",
+    "Your account and data are deleted straight away, and we email you a confirmation.",
   ];
 
   const deletedData = [

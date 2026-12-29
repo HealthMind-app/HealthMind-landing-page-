@@ -18,6 +18,7 @@ import { fileURLToPath } from "node:url"
 const EVENTS = [
   { folder: "BILLI NOW YOUTH SUMMIT", slug: "billi-now-now-2026" },
   { folder: "KAYUNGA OUTREACH", slug: "kayunga-2026" },
+  { folder: "PAN AFRICAN SOCIAL ENTERPRISE SUMMIT 2026", slug: "pan-african-social-enterprise-summit-2026" },
 ]
 
 // Muted, looping clips for the floating hero: [event slug, source file name].

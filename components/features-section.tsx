@@ -32,7 +32,7 @@ const features = [
     icon: Shield,
     title: "Privacy & Security",
     description:
-      "HealthMind uses authenticated access and the security controls provided by its production infrastructure. Sensitive data is not used for public impact reporting.",
+      "Your account is protected by secure sign-in, and your personal wellness data is never used in our public numbers.",
     bgColor: "from-orange-50 to-orange-100",
     iconBg: "bg-orange-500",
   },
