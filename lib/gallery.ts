@@ -68,9 +68,36 @@ const altText: Record<string, Record<string, string>> = {
     "IMG-5.jpeg": "A HealthMind representative speaks to the gathering",
     "VID-1.mp4": "Video from the Kayunga community outreach",
   },
+  "pan-african-social-enterprise-summit-2026": {
+    "IMG_8736.JPEG": "Two attendees talk beside the registration table, which is covered in summit lanyards",
+    "IMG_8738.JPEG": "An attendee stands on the red carpet in front of the Pan-African Social Enterprise Summit banner at Hotel Africana",
+    "IMG_8742.JPEG": "Summit delegates gather for a group photo on the hotel steps",
+    "IMG_8747.JPEG": "Participants take notes around a table during a breakout session",
+    "IMG_8748.JPEG": "Attendees listen closely during a summit session",
+    "IMG_8750.JPEG": "Delegates in discussion around tables in the conference hall",
+    "IMG_8751.JPEG": "A roundtable discussion among social enterprise founders and advocates",
+    "IMG_8754.JPEG": "A participant speaks into a microphone during an open discussion",
+    "IMG_8771.JPEG": "A delegate makes a point with a microphone while others listen",
+    "IMG_8774.JPEG": "A young speaker addresses the room with a microphone",
+  },
 }
 
 const eventDetails: Omit<GalleryEvent, "media">[] = [
+  {
+    slug: "pan-african-social-enterprise-summit-2026",
+    name: "Pan-African Social Enterprise Summit 2026",
+    kind: "Social enterprise summit",
+    dateLabel: "23–24 November 2026",
+    isoDate: "2026-11-23",
+    place: "Hotel Africana, Kampala",
+    highlight: "Panel chair, enterprise pitch session",
+    summary: [
+      "A two-day summit organised by the Federation of Uganda Social Enterprises (FUSE). HealthMind was represented by Joshua Ahabwe, Founder and CEO of AlverMind Technologies, as an invited participant.",
+      "On day one we met mental health advocates, social enterprise founders and other participants working across social and economic development.",
+      "On day two Joshua was invited to chair the panel for the enterprise pitch session, keeping time and the programme on schedule.",
+    ],
+    accent: { from: "#14b8a6", via: "#0f766e", to: "#1e3a8a" },
+  },
   {
     slug: "billi-now-now-2026",
     name: "Billi Now Now Youth Summit",
@@ -96,9 +123,9 @@ const eventDetails: Omit<GalleryEvent, "media">[] = [
     place: "Kayunga, Uganda",
     partner: "MHAMIA Foundation",
     community: "Kayunga",
-    highlight: "Our first field deployment",
+    highlight: "Our first community visit",
     summary: [
-      "The first deployment of the HealthMind Community Model, run in partnership with the MHAMIA Foundation.",
+      "Our first community visit, run in partnership with the MHAMIA Foundation.",
       "MHAMIA led a mental-health education session. Our team then shared brochures, demonstrated HealthMind live, explained onboarding and helped people download the app by QR code and the Play Store.",
       "Community response was positive, with many people staying for one-on-one conversations after the session.",
     ],
@@ -127,7 +154,6 @@ export const galleryEvents: GalleryEvent[] = eventDetails.map((event) => ({
 export function communityReach() {
   const counted = galleryEvents.filter((e) => e.attendance)
   const people = counted.reduce((sum, e) => sum + (e.attendance?.count ?? 0), 0)
-  const uncounted = galleryEvents.filter((e) => !e.attendance).map((e) => e.name)
   return {
     outreachEvents: galleryEvents.length,
     partners: [...new Set(galleryEvents.flatMap((e) => (e.partner ? [e.partner] : [])))],
@@ -135,7 +161,7 @@ export function communityReach() {
     people: people
       ? {
           value: `${counted.some((e) => e.attendance?.approximate) ? "~" : ""}${people.toLocaleString("en-GB")}`,
-          note: `${counted.map((e) => e.name).join(", ")} attendance (estimate)${uncounted.length ? `. ${uncounted.join(", ")} not yet counted.` : "."}`,
+          note: `At the ${counted.map((e) => e.name).join(" and the ")}`,
         }
       : null,
   }

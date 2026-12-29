@@ -37,7 +37,7 @@ const communityCards: Figure[] = [
   ...(reach.people ? [{ label: "People reached", value: reach.people.value, note: reach.people.note, icon: Users }] : []),
   ...(reach.communities.length ? [{ label: "Communities engaged", value: String(reach.communities.length), note: reach.communities.join(", "), icon: Landmark }] : []),
   ...(reach.partners.length ? [{ label: "Partner organizations", value: String(reach.partners.length), note: reach.partners.join(", "), icon: HeartHandshake }] : []),
-  ...(reach.outreachEvents ? [{ label: "Outreach events", value: String(reach.outreachEvents), note: "Summits and community outreaches since May 2026", icon: CalendarDays }] : []),
+  ...(reach.outreachEvents ? [{ label: "Outreach events", value: String(reach.outreachEvents), note: "Summits and community visits since May 2026", icon: CalendarDays }] : []),
 ]
 
 const platformMetrics = [
@@ -50,18 +50,15 @@ const platformMetrics = [
 ] as const
 
 function statusLabel(metric?: PublicImpactMetric) {
-  if (!metric) return "Data collection in progress"
-  switch (metric.status) {
+  switch (metric?.status) {
     case "verified":
-      return "Verified"
+      return "Updated regularly"
     case "stale":
-      return "Previously verified — refresh delayed"
-    case "insufficient_sample":
-      return "Insufficient sample size"
+      return "Our latest figure"
     case "error":
-      return "Reporting error"
+      return "Temporarily unavailable"
     default:
-      return "Data collection in progress"
+      return "Coming soon"
   }
 }
 
@@ -107,7 +104,6 @@ function SectionHeading({ title, description, href, linkLabel }: { title: string
 
 export default function ImpactDashboard() {
   const [snapshot, setSnapshot] = useState<PublicImpactSnapshot>(defaultImpactSnapshot)
-  const [loading, setLoading] = useState(true)
   const [requestError, setRequestError] = useState(false)
 
   useEffect(() => {
@@ -121,7 +117,6 @@ export default function ImpactDashboard() {
       .catch((error) => {
         if (error?.name !== "AbortError") setRequestError(true)
       })
-      .finally(() => setLoading(false))
     return () => controller.abort()
   }, [])
 
@@ -145,14 +140,10 @@ export default function ImpactDashboard() {
       <section className="border-b border-violet-100 bg-gradient-to-br from-white via-white to-violet-50 px-4 pb-14 pt-32">
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.15fr_.85fr] lg:items-center">
           <div>
-            <div className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-bold uppercase tracking-wide ${requestError ? "border-amber-200 bg-amber-50 text-amber-800" : "border-emerald-200 bg-emerald-50 text-emerald-800"}`}>
-              <span className={`h-2 w-2 rounded-full ${requestError ? "bg-amber-500" : "bg-emerald-500"}`} />
-              {loading ? "Checking reporting status" : requestError ? "Reporting error" : snapshot.status === "latest_verified_data" ? "Latest verified data" : "Reporting in progress"}
-            </div>
-            <h1 className="mt-5 text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl">Our impact, reported responsibly</h1>
-            <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-600">A transparent view of HealthMind’s reach and platform activity. Every figure here comes from an event record or verified platform data, and new figures are added as soon as their source is verified.</p>
+            <h1 className="text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl">Our impact, reported responsibly</h1>
+            <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-600">Where HealthMind has been, the people we’ve met, and how the app is being used. We only share numbers we can stand behind, and we add more as they’re ready.</p>
             <div className="mt-7 flex flex-wrap gap-3 text-sm text-slate-600">
-              <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 shadow-sm"><Clock3 className="h-4 w-4 text-violet-600" />{lastVerified ? `Last verified ${lastVerified}` : "Reporting connection in progress"}</span>
+              <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 shadow-sm"><Clock3 className="h-4 w-4 text-violet-600" />{lastVerified ? `Last updated ${lastVerified}` : "More figures coming soon"}</span>
               <Link href="/impact/methodology" className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-semibold text-violet-700 shadow-sm"><ShieldCheck className="h-4 w-4" />How we measure impact</Link>
             </div>
           </div>
@@ -160,18 +151,18 @@ export default function ImpactDashboard() {
             <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-violet-300/30" />
             <div className="relative flex h-full min-h-56 flex-col items-center justify-center rounded-3xl border border-white/80 bg-white/70 text-center shadow-xl backdrop-blur">
               <BarChart3 className="h-12 w-12 text-violet-600" />
-              <p className="mt-4 font-semibold text-slate-900">Verified aggregate reporting</p>
-              <p className="mt-2 max-w-xs text-sm text-slate-500">No personal records, journal content, conversations, or individual health information are published.</p>
+              <p className="mt-4 font-semibold text-slate-900">Your privacy comes first</p>
+              <p className="mt-2 max-w-xs text-sm text-slate-500">We only share totals. Nobody’s personal details, journals, conversations or health information are ever shown.</p>
             </div>
           </div>
         </div>
       </section>
 
       <div className="mx-auto max-w-6xl space-y-8 px-4 py-10">
-        {requestError && <div className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900"><AlertCircle className="mt-0.5 h-5 w-5 shrink-0" /><p>The production aggregate is temporarily unavailable. No sample figures have been substituted.</p></div>}
+        {requestError && <div className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900"><AlertCircle className="mt-0.5 h-5 w-5 shrink-0" /><p>Some figures can’t be loaded right now. Please check back soon.</p></div>}
 
         <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-          <SectionHeading title="Community Reach" description="From our outreach event records" href="#stories" linkLabel="View outreach activities" />
+          <SectionHeading title="Community Reach" description="The places we’ve been and the people we’ve met" href="#stories" linkLabel="See our events" />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {communityCards.map((card) => <FigureCard key={card.label} {...card} />)}
           </div>
@@ -179,7 +170,7 @@ export default function ImpactDashboard() {
 
         {platformAvailable.length > 0 && (
           <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-            <SectionHeading title="Platform Activity" description="Aggregated production-platform activity" href="/impact/methodology" linkLabel="View methodology" />
+            <SectionHeading title="Platform Activity" description="How people are using HealthMind" href="/impact/methodology" linkLabel="How we count" />
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {platformAvailable.map(({ id, label, icon, metric }) => <MetricCard key={id} metric={metric} label={label} icon={icon} />)}
             </div>
@@ -197,7 +188,7 @@ export default function ImpactDashboard() {
         </section>
 
         <p className="mx-auto max-w-3xl text-center text-xs leading-5 text-slate-500">HealthMind encourages people in immediate danger to contact local emergency services or an appropriate qualified professional. HealthMind is not a replacement for emergency care.</p>
-        <p className="text-center text-xs text-slate-500">{loading ? "Loading verified reporting status…" : snapshot.publicExplanation ?? "Metrics are published only after source and methodology verification."}</p>
+        <p className="text-center text-xs text-slate-500">We share new figures as soon as we’re confident they’re accurate.</p>
       </div>
     </main>
   )

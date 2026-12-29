@@ -11,7 +11,14 @@ import {
   type MotionValue,
 } from "framer-motion"
 import { CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Handshake, Images, MapPin, Play, Users, X } from "lucide-react"
-import { floatingPicks, galleryEvents, type GalleryEvent, type GalleryImage, type GalleryMedia } from "@/lib/gallery"
+import {
+  floatingPicks,
+  galleryEvents,
+  type GalleryEvent,
+  type GalleryImage,
+  type GalleryMedia,
+} from "@/lib/gallery"
+import { CommunityEngagementDropdown } from "./community-engagement-dropdown"
 
 type Open = { event: GalleryEvent; index: number | null }
 
@@ -188,7 +195,10 @@ const peekStyles = [
 ]
 
 function FolderCard({ event, index, onOpen }: { event: GalleryEvent; index: number; onOpen: () => void }) {
-  const peeks = event.media.filter((m): m is GalleryImage => m.featured && m.type === "image").slice(0, 3)
+  // Curated IMG-n picks first; events without picks fall back to their first photos.
+  const images = event.media.filter((m): m is GalleryImage => m.type === "image")
+  const picks = images.filter((m) => m.featured)
+  const peeks = (picks.length ? picks : images).slice(0, 3)
   const { from, via, to } = event.accent
   return (
     <motion.button
@@ -419,6 +429,10 @@ export default function ImpactGallery() {
   const closeAll = useCallback(() => setOpen(null), [])
   const closeLightbox = useCallback(() => setOpen((o) => (o ? { ...o, index: null } : o)), [])
   const move = useCallback((index: number) => setOpen((o) => (o ? { ...o, index } : o)), [])
+  const onEventSelect = (slug: string) => {
+    const event = galleryEvents.find((e) => e.slug === slug)
+    if (event) setOpen({ event, index: null })
+  }
 
   if (galleryEvents.every((e) => e.media.length === 0)) return null
 
@@ -440,6 +454,8 @@ export default function ImpactGallery() {
           <p className="mt-10 text-center text-xs text-slate-400">Everyone pictured agreed to appear publicly.</p>
         </div>
       </div>
+
+      <CommunityEngagementDropdown onEventSelect={onEventSelect} />
 
       <AnimatePresence>
         {open && <EventViewer key={open.event.slug} event={open.event} onClose={closeAll} onPick={move} covered={open.index !== null} />}
